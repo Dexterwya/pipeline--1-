@@ -769,6 +769,48 @@
         "ai_gen_block_c7cd1c7_ANy6H3"
       ],
       "settings": {}
+    },
+    "17958967399904da60": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_d7b794b_zUmHX8": {
+          "type": "ai_gen_block_d7b794b",
+          "settings": {
+            "regular_product": "livia-lace-trim-pants",
+            "petite_product": "livia-lace-trim-pants-petite",
+            "selector_label": "Fit",
+            "regular_label": "Regular",
+            "petite_label": "Petite",
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_d7b794b_zUmHX8"
+      ],
+      "settings": {}
+    },
+    "17958968578749283f": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_1063485_8j7jyr": {
+          "type": "ai_gen_block_1063485",
+          "settings": {
+            "regular_product": "livia-lace-trim-pants",
+            "petite_product": "livia-lace-trim-pants-petite",
+            "group_label": "Select fit",
+            "regular_label": "Regular",
+            "petite_label": "Petite",
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_1063485_8j7jyr"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -789,6 +831,8 @@
     "section_tabs_EyKGBg",
     "17498023752bff3b83",
     "17958945291a55f772",
-    "17958954732f7ff758"
+    "17958954732f7ff758",
+    "17958967399904da60",
+    "17958968578749283f"
   ]
 }
