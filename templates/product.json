@@ -168,7 +168,7 @@
             "group_label": "Select fit",
             "regular_label": "Regular",
             "petite_label": "Petite",
-            "desktop_width_percent": 100
+            "desktop_width_percent": 65
           },
           "blocks": {}
         }
