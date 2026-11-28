@@ -1,0 +1,145 @@
+{% doc %}
+  @prompt
+    Rebuild the existing Regular / Petite fit selector as a theme block compatible with the existing main product information section, NOT a standalone section. The required placement is immediately below the Variant options block within product details. Match existing variant buttons and mobile styling. Provide editable Regular and Petite product pickers and editable labels. Regular destination is Livia Lace-Trim Pants gid://shopify/Product/15505987829986 at /products/livia-lace-trim-pants; Petite destination is Livia Lace-Trim Pants – Petite gid://shopify/Product/15606782034146 at /products/livia-lace-trim-pants-petite. Highlight current product and navigate to the other product when clicked. Display only for these two configured products. Preserve all existing variant, inventory and description data. If the main product section does not support generated blocks, clearly report incompatibility instead of generating another standalone section or claiming the requested placement was achieved. Existing standalone Fit selector should be removed only after replacement is successfully placed and tested, to avoid duplicates. Petite was created as a draft, so verify availability before live navigation testing.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% assign regular_product = block.settings.regular_product %}
+{% assign petite_product = block.settings.petite_product %}
+{% assign current_product_id = product.id | append: '' %}
+{% assign regular_product_id = regular_product.id | append: '' %}
+{% assign petite_product_id = petite_product.id | append: '' %}
+{% assign show_fit_selector = false %}
+{% if regular_product != blank and petite_product != blank %}
+  {% if current_product_id == regular_product_id or current_product_id == petite_product_id %}
+    {% assign show_fit_selector = true %}
+  {% endif %}
+{% endif %}
+
+{% style %}
+  .ai-fit-selector-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin: 16px 0;
+  }
+
+  .ai-fit-selector-{{ ai_gen_id }}__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ai-fit-selector-{{ ai_gen_id }}__choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid #b8b8b8;
+    border-radius: 2px;
+    background: #fff;
+    color: #424242;
+    font: inherit;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .ai-fit-selector-{{ ai_gen_id }}__choice:hover {
+    border-color: #1d1d1d;
+  }
+
+  .ai-fit-selector-{{ ai_gen_id }}__choice:focus-visible {
+    outline: 2px solid #1d1d1d;
+    outline-offset: 3px;
+  }
+
+  .ai-fit-selector-{{ ai_gen_id }}__choice[aria-current="true"] {
+    border-color: #1d1d1d;
+    background: #1d1d1d;
+    color: #fff;
+    cursor: default;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-fit-selector-{{ ai_gen_id }} {
+      width: 100%;
+    }
+
+    .ai-fit-selector-{{ ai_gen_id }}__choice {
+      min-height: 44px;
+      padding: 10px 16px;
+    }
+  }
+{% endstyle %}
+
+{% if show_fit_selector %}
+  <div class="ai-fit-selector-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+    <div class="ai-fit-selector-{{ ai_gen_id }}__choices" role="group" aria-label="{{ block.settings.group_label | escape }}">
+      {% if current_product_id == regular_product_id %}
+        <span class="ai-fit-selector-{{ ai_gen_id }}__choice" aria-current="true">{{ block.settings.regular_label | escape }}</span>
+      {% else %}
+        <a class="ai-fit-selector-{{ ai_gen_id }}__choice" href="{{ regular_product.url }}">{{ block.settings.regular_label | escape }}</a>
+      {% endif %}
+      {% if current_product_id == petite_product_id %}
+        <span class="ai-fit-selector-{{ ai_gen_id }}__choice" aria-current="true">{{ block.settings.petite_label | escape }}</span>
+      {% else %}
+        <a class="ai-fit-selector-{{ ai_gen_id }}__choice" href="{{ petite_product.url }}">{{ block.settings.petite_label | escape }}</a>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Regular / Petite fit",
+  "settings": [
+    {
+      "type": "product",
+      "id": "regular_product",
+      "label": "Regular product"
+    },
+    {
+      "type": "product",
+      "id": "petite_product",
+      "label": "Petite product"
+    },
+    {
+      "type": "text",
+      "id": "group_label",
+      "label": "Accessible group label",
+      "default": "Select fit"
+    },
+    {
+      "type": "text",
+      "id": "regular_label",
+      "label": "Regular label",
+      "default": "Regular"
+    },
+    {
+      "type": "text",
+      "id": "petite_label",
+      "label": "Petite label",
+      "default": "Petite"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Regular / Petite fit"
+    }
+  ],
+  "tag": null,
+  "class": "regular-petite-fit-selector"
+}
+{% endschema %}
