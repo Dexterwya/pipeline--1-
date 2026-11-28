@@ -731,6 +731,44 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "17958945291a55f772": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_a96fade_ak7fq8": {
+          "type": "ai_gen_block_a96fade",
+          "settings": {
+            "desktop_width_percent": 100,
+            "petite_description": "<p>Designed for women 5′4″ (163 cm) and under, the Petite fit is tailored to shorter body proportions for a balanced, flattering silhouette.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_a96fade_ak7fq8"
+      ],
+      "settings": {}
+    },
+    "17958954732f7ff758": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_c7cd1c7_ANy6H3": {
+          "type": "ai_gen_block_c7cd1c7",
+          "settings": {
+            "fit_label": "Fit",
+            "regular_label": "Regular",
+            "regular_product": "livia-lace-trim-pants",
+            "petite_label": "Petite",
+            "petite_product": "livia-lace-trim-pants",
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_c7cd1c7_ANy6H3"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -749,6 +787,8 @@
     "section_gallery_text_L7gix3",
     "icons",
     "section_tabs_EyKGBg",
-    "17498023752bff3b83"
+    "17498023752bff3b83",
+    "17958945291a55f772",
+    "17958954732f7ff758"
   ]
 }

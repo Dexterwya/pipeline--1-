@@ -1,0 +1,120 @@
+{% doc %}
+  @prompt
+    Create a product-page description block that automatically swaps its displayed description when the customer selects a Petite variant, without reloading the page. Use the current product and its existing variant selector, not a second selector. When any selected option contains Petite (case-insensitive), show this editable petite description: “Designed for women 5′4″ (163 cm) and under, the Petite fit is tailored to shorter body proportions for a balanced, flattering silhouette.” When a non-Petite variant is selected, restore the product’s original full description. Handle the initially selected variant as well as subsequent changes, including mobile. Keep the styling consistent with the current product description and make the Petite text editable in the theme editor. This block is intended to replace the existing description block, not duplicate it. Do not change the product’s stored description or affect purchasing controls.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-petite-description-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    color: #424242;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .ai-petite-description-{{ ai_gen_id }}__content {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+  }
+{% endstyle %}
+
+<petite-description-{{ ai_gen_id }}
+  class="ai-petite-description-{{ ai_gen_id }}"
+  data-petite-description="{{ block.settings.petite_description | escape }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-petite-description-{{ ai_gen_id }}__content" data-description-content>
+    {{ product.description }}
+  </div>
+</petite-description-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    const elementName = 'petite-description-{{ ai_gen_id }}';
+    if (customElements.get(elementName)) return;
+
+    class PetiteDescription extends HTMLElement {
+      connectedCallback() {
+        this.content = this.querySelector('[data-description-content]');
+        if (!this.content) return;
+
+        this.originalDescription = this.content.innerHTML;
+        this.petiteDescription = this.dataset.petiteDescription || '';
+        this.handleVariantChange = this.handleVariantChange.bind(this);
+
+        this.form = this.closest('product-form') || this.closest('form[action*="/cart/add"]') || document.querySelector('form[action*="/cart/add"]');
+        if (this.form) {
+          this.form.addEventListener('change', this.handleVariantChange);
+          this.form.addEventListener('input', this.handleVariantChange);
+        }
+        document.addEventListener('variant:change', this.handleVariantChange);
+        document.addEventListener('shopify:section:load', this.handleVariantChange);
+        this.handleVariantChange();
+      }
+
+      disconnectedCallback() {
+        if (this.form) {
+          this.form.removeEventListener('change', this.handleVariantChange);
+          this.form.removeEventListener('input', this.handleVariantChange);
+        }
+        document.removeEventListener('variant:change', this.handleVariantChange);
+        document.removeEventListener('shopify:section:load', this.handleVariantChange);
+      }
+
+      handleVariantChange() {
+        if (!this.isConnected || !this.content) return;
+        const selectedValues = [];
+        if (this.form) {
+          this.form.querySelectorAll('select[name^="options["], input[name^="options["]:checked, input[name="id"]').forEach((input) => {
+            if (input.value) selectedValues.push(input.value);
+          });
+        }
+        const variantId = this.form && this.form.querySelector('input[name="id"], select[name="id"]');
+        if (variantId && window.meta && window.meta.product && Array.isArray(window.meta.product.variants)) {
+          const selectedVariant = window.meta.product.variants.find((variant) => String(variant.id) === String(variantId.value));
+          if (selectedVariant && Array.isArray(selectedVariant.options)) selectedValues.push(...selectedVariant.options);
+        }
+        const isPetite = selectedValues.some((value) => /petite/i.test(value));
+        this.content.innerHTML = isPetite ? this.petiteDescription : this.originalDescription;
+      }
+    }
+
+    customElements.define(elementName, PetiteDescription);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Petite description",
+  "settings": [
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "richtext",
+      "id": "petite_description",
+      "label": "Petite description",
+      "default": "<p>Designed for women 5′4″ (163 cm) and under, the Petite fit is tailored to shorter body proportions for a balanced, flattering silhouette.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Petite description"
+    }
+  ],
+  "tag": null,
+  "class": "petite-description-block"
+}
+{% endschema %}
