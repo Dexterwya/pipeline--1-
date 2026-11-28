@@ -1,0 +1,144 @@
+{% doc %}
+  @prompt
+    Create a Regular / Petite fit selector for the product information area on the Livia Lace Trim Pants product page. It must be compatible with placement directly below the size options within the product information section, not in a separate full-width section. Provide editable Regular and Petite labels and two editable product links, preserving the existing selector's purpose of switching between two products rather than inventing product variants. Match the theme's existing option buttons, typography and spacing, with a compact mobile-friendly layout and clear active-fit state. Keep existing size and color selection behavior unchanged. Do not duplicate or remove the existing fit selector automatically; this is a replacement to review before removing the old one.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-fit-selector-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin: 12px 0;
+    color: #424242;
+    font-family: inherit;
+  }
+
+  .ai-fit-selector-{{ ai_gen_id }}__label {
+    display: block;
+    margin: 0 0 7px;
+    color: #424242;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .ai-fit-selector-{{ ai_gen_id }}__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ai-fit-selector-{{ ai_gen_id }}__option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid #424242;
+    border-radius: 2px;
+    background: #ffffff;
+    color: #424242;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .ai-fit-selector-{{ ai_gen_id }}__option:hover,
+  .ai-fit-selector-{{ ai_gen_id }}__option:focus-visible {
+    background: #f2f2f2;
+    color: #1d1d1d;
+  }
+
+  .ai-fit-selector-{{ ai_gen_id }}__option[aria-current="page"] {
+    background: #1d1d1d;
+    color: #ffffff;
+    border-color: #1d1d1d;
+    font-weight: 600;
+  }
+
+  .ai-fit-selector-{{ ai_gen_id }}__option:focus-visible {
+    outline: 2px solid #1d1d1d;
+    outline-offset: 3px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-fit-selector-{{ ai_gen_id }}__options {
+      gap: 6px;
+    }
+
+    .ai-fit-selector-{{ ai_gen_id }}__option {
+      min-height: 38px;
+      padding: 7px 13px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-fit-selector-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  {% if block.settings.selector_label != blank %}
+    <p class="ai-fit-selector-{{ ai_gen_id }}__label">{{ block.settings.selector_label | escape }}</p>
+  {% endif %}
+  <nav class="ai-fit-selector-{{ ai_gen_id }}__options" aria-label="{{ block.settings.selector_label | default: 'Choose a fit' | escape }}">
+    {% if block.settings.regular_link != blank %}
+      <a class="ai-fit-selector-{{ ai_gen_id }}__option" href="{{ block.settings.regular_link }}" {% if product.url == block.settings.regular_link %}aria-current="page"{% endif %}>{{ block.settings.regular_label | escape }}</a>
+    {% endif %}
+    {% if block.settings.petite_link != blank %}
+      <a class="ai-fit-selector-{{ ai_gen_id }}__option" href="{{ block.settings.petite_link }}" {% if product.url == block.settings.petite_link %}aria-current="page"{% endif %}>{{ block.settings.petite_label | escape }}</a>
+    {% endif %}
+  </nav>
+</div>
+
+{% schema %}
+{
+  "name": "Regular / petite fit",
+  "settings": [
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "text",
+      "id": "selector_label",
+      "label": "Selector label",
+      "default": "Fit"
+    },
+    {
+      "type": "text",
+      "id": "regular_label",
+      "label": "Regular label",
+      "default": "Regular"
+    },
+    {
+      "type": "url",
+      "id": "regular_link",
+      "label": "Regular product link"
+    },
+    {
+      "type": "text",
+      "id": "petite_label",
+      "label": "Petite label",
+      "default": "Petite"
+    },
+    {
+      "type": "url",
+      "id": "petite_link",
+      "label": "Petite product link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Regular / petite fit"
+    }
+  ],
+  "tag": null,
+  "class": "fit-selector-block"
+}
+{% endschema %}
