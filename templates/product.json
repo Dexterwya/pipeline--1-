@@ -160,21 +160,21 @@
     "blocks_PtTKkr": {
       "type": "_blocks",
       "blocks": {
-        "ai_gen_block_c7cd1c7_x9Ytt7": {
-          "type": "ai_gen_block_c7cd1c7",
+        "ai_gen_block_1063485_GLkrCH": {
+          "type": "ai_gen_block_1063485",
           "settings": {
-            "fit_label": "Fit",
-            "regular_label": "Regular",
             "regular_product": "livia-lace-trim-pants",
-            "petite_label": "Petite",
             "petite_product": "livia-lace-trim-pants-petite",
+            "group_label": "Select fit",
+            "regular_label": "Regular",
+            "petite_label": "Petite",
             "desktop_width_percent": 100
           },
           "blocks": {}
         }
       },
       "block_order": [
-        "ai_gen_block_c7cd1c7_x9Ytt7"
+        "ai_gen_block_1063485_GLkrCH"
       ],
       "name": "Fit selector",
       "settings": {}
@@ -229,6 +229,7 @@
       "blocks": {
         "kiwi_size_chart_recommender_kiwi_sizing_NkPpPL": {
           "type": "shopify://apps/kiwi-size-chart/blocks/kiwiSizing/b7369922-bf15-44ce-a121-a22a8fcbc4b0",
+          "disabled": true,
           "settings": {
             "fallbackToBlockPosition": false,
             "waitForElementSelector": "",
