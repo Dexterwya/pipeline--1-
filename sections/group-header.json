@@ -29,8 +29,9 @@
         },
         "announce_shipping": {
           "type": "message",
+          "disabled": true,
           "settings": {
-            "message": "Free Delivery available above 60$",
+            "message": "Free",
             "target_url_enabled": false,
             "target_url": "",
             "target_referrer_enabled": false,
@@ -41,6 +42,7 @@
         },
         "text_ifbn4R": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "<p>FREE DELIVERY AVAILABLE ABOVE 60$</p><p></p>",
             "target_url_enabled": false,

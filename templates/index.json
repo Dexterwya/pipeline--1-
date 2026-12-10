@@ -103,7 +103,7 @@
         "grid_mobile": 1.4,
         "limit": 6,
         "bg": "palette--light bg--neutral",
-        "width": "wrapper--narrow",
+        "width": "wrapper",
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -814,24 +814,6 @@
     },
     "17958979734ee96c88": {
       "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_f6c244d_zeXNTy": {
-          "type": "ai_gen_block_f6c244d",
-          "name": "Regular / petite fit 2",
-          "settings": {
-            "desktop_width_percent": 100,
-            "selector_label": "Fit",
-            "regular_label": "Regular",
-            "regular_link": "shopify://products/livia-lace-trim-pants",
-            "petite_label": "Petite",
-            "petite_link": "shopify://products/livia-lace-trim-pants-petite"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_f6c244d_zeXNTy"
-      ],
       "settings": {}
     }
   },
